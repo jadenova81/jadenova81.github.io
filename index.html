@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="荷知视界官方网站——专注于荷兰区域文化、社会观察与生活记录的视频品牌平台，提供原创高清纪录片、深度访谈与创作者社区。">
+  <title>荷知视界_荷兰区域文化观察视频平台_荷兰社会记录原创内容</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23204060'/%3E%3Cpath d='M16 20h14v24H16zM34 20h14v10H34zM34 34h14v10H34z' fill='%23f0c060'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --navy:#1c2a3a;
+      --navy-deep:#121c26;
+      --blue:#2a4a6a;
+      --blue-soft:#3d6589;
+      --gold:#e0a83a;
+      --gold-light:#f5d48a;
+      --sky:#dce8f2;
+      --mist:#f4f7fa;
+      --white:#ffffff;
+      --text:#1e2a36;
+      --text-soft:#4b5b6a;
+      --line:#d5dfe8;
+      --radius:14px;
+      --shadow:0 6px 28px rgba(18,28,38,.09);
+      --header-h:58px;
+      --announce-h:40px;
+      --font:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--font);
+      background:var(--mist);
+      color:var(--text);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    /* 吸顶区域 */
+    .sticky-wrap{
+      position:sticky;
+      top:0;
+      z-index:100;
+      box-shadow:0 2px 16px rgba(18,28,38,.07);
+    }
+    /* 公告条 */
+    .announce{
+      background:var(--navy-deep);
+      color:var(--gold-light);
+      font-size:.84rem;
+      height:var(--announce-h);
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+    .announce .container{display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;}
+    .announce .badge{
+      background:var(--gold);
+      color:var(--navy-deep);
+      font-weight:700;
+      font-size:.72rem;
+      padding:2px 9px;
+      border-radius:20px;
+      letter-spacing:.5px;
+      flex-shrink:0;
+    }
+    .announce-track{display:flex;gap:36px;animation:marquee 26s linear infinite;white-space:nowrap;}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .announce-track span{opacity:.9;}
+    .announce-track span b{color:#fff;font-weight:600;margin-right:4px;}
+    /* 页头 */
+    .site-header{
+      background:rgba(255,255,255,.96);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+      height:var(--header-h);
+      display:flex;
+      align-items:center;
+    }
+    .header-inner{display:flex;align-items:center;gap:22px;width:100%;}
+    .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:var(--navy);flex-shrink:0;}
+    .logo-mark{
+      width:34px;height:34px;
+      background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+      border-radius:9px;
+      display:grid;
+      place-items:center;
+      color:var(--gold-light);
+      font-size:.92rem;
+      font-weight:700;
+      box-shadow:inset 0 0 0 1.5px rgba(224,168,58,.45);
+    }
+    .logo small{font-size:.62rem;font-weight:500;color:var(--text-soft);letter-spacing:2px;display:block;line-height:1.1;}
+    .nav{display:flex;gap:4px;margin-left:8px;}
+    .nav a{
+      padding:6px 12px;
+      font-size:.88rem;
+      color:var(--text-soft);
+      border-radius:8px;
+      transition:.2s;
+      white-space:nowrap;
+    }
+    .nav a:hover{background:var(--sky);color:var(--navy);}
+    .search-box{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      background:var(--mist);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:0 4px 0 14px;
+      height:36px;
+      transition:.2s;
+      min-width:180px;
+    }
+    .search-box:focus-within{border-color:var(--blue-soft);box-shadow:0 0 0 3px rgba(61,101,137,.12);}
+    .search-box input{
+      border:none;outline:none;background:transparent;
+      font-size:.84rem;flex:1;min-width:0;color:var(--text);
+    }
+    .search-box button{
+      background:var(--navy);color:#fff;
+      border-radius:20px;
+      padding:5px 13px;
+      font-size:.78rem;
+      transition:.2s;
+    }
+    .search-box button:hover{background:var(--blue);}
+    .menu-toggle{display:none;background:var(--mist);border-radius:8px;padding:7px 11px;font-size:1.1rem;color:var(--navy);}
+    .search-feedback{
+      display:none;
+      font-size:.78rem;
+      color:var(--blue-soft);
+      background:#eaf2f8;
+      border:1px solid #c8dceb;
+      padding:5px 12px;
+      border-radius:8px;
+      margin-top:6px;
+    }
+    .search-feedback.show{display:block;}
+    /* 首屏 */
+    .hero{
+      background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 68%,#2f5578 100%);
+      color:#fff;
+      padding:52px 0 60px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-8%;
+      top:-20%;
+      width:520px;height:520px;
+      background:radial-gradient(circle,rgba(224,168,58,.14) 0%,transparent 70%);
+      border-radius:50%;
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:5fr 5fr;
+      gap:52px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .hero-tag{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      background:rgba(224,168,58,.15);
+      border:1px solid rgba(224,168,58,.38);
+      color:var(--gold-light);
+      font-size:.76rem;
+      letter-spacing:1.5px;
+      padding:5px 14px;
+      border-radius:30px;
+      margin-bottom:20px;
+    }
+    .hero h1{
+      font-size:2.6rem;
+      font-weight:800;
+      line-height:1.22;
+      letter-spacing:.5px;
+      margin-bottom:18px;
+    }
+    .hero h1 em{
+      font-style:normal;
+      color:var(--gold-light);
+      display:inline-block;
+      border-bottom:3px solid var(--gold);
+      padding-bottom:2px;
+    }
+    .hero-lead{
+      font-size:1.02rem;
+      color:#cddce8;
+      max-width:530px;
+      margin-bottom:22px;
+      line-height:1.8;
+    }
+    .hero-lead strong{color:#fff;font-weight:600;}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px;}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:11px 24px;
+      border-radius:30px;
+      font-size:.9rem;
+      font-weight:600;
+      transition:.22s;
+      border:1.5px solid transparent;
+    }
+    .btn-gold{background:var(--gold);color:var(--navy-deep);}
+    .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(224,168,58,.32);}
+    .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;}
+    .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+    .hero-stats{
+      display:flex;
+      gap:34px;
+      flex-wrap:wrap;
+      border-top:1px solid rgba(255,255,255,.18);
+      padding-top:22px;
+    }
+    .hero-stats .num{
+      font-size:1.55rem;
+      font-weight:800;
+      color:var(--gold-light);
+      letter-spacing:.5px;
+    }
+    .hero-stats .lbl{font-size:.8rem;color:#aabccb;margin-top:2px;}
+    .hero-visual{
+      position:relative;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 28px 60px rgba(0,0,0,.34);
+      aspect-ratio:16/11;
+    }
+    .hero-visual img{width:100%;height:100%;object-fit:cover;}
+    .hero-visual::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(200deg,transparent 40%,rgba(18,28,38,.55) 100%);
+      pointer-events:none;
+    }
+    .hero-float{
+      position:absolute;
+      left:18px;bottom:16px;right:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:12px;
+      z-index:2;
+      color:#fff;
+    }
+    .hero-float .meta strong{display:block;font-size:.94rem;line-height:1.35;}
+    .hero-float .meta span{font-size:.74rem;color:#c7d6e2;}
+    .play-btn{
+      width:48px;height:48px;
+      border-radius:50%;
+      background:rgba(224,168,58,.92);
+      display:grid;place-items:center;
+      color:var(--navy-deep);
+      font-size:1.1rem;
+      flex-shrink:0;
+      transition:.2s;
+    }
+    .play-btn:hover{transform:scale(1.1);background:#fff;}
+    /* 通用 section */
+    .section{padding:64px 0;}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap;}
+    .section-head .eyebrow{
+      font-size:.72rem;
+      letter-spacing:2.5px;
+      color:var(--gold);
+      font-weight:700;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .section-head h2{
+      font-size:1.65rem;
+      color:var(--navy);
+      font-weight:800;
+      letter-spacing:.4px;
+      line-height:1.3;
+    }
+    .section-head p{font-size:.9rem;color:var(--text-soft);max-width:520px;margin-top:6px;}
+    .link-more{
+      font-size:.84rem;
+      color:var(--blue-soft);
+      font-weight:600;
+      border-bottom:1.5px solid transparent;
+      padding-bottom:2px;
+      white-space:nowrap;
+      transition:.2s;
+    }
+    .link-more:hover{border-color:var(--gold);color:var(--navy);}
+    /* 视频大区 */
+    .feature-layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      gap:36px;
+      align-items:start;
+    }
+    .feature-main{
+      background:#fff;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:transform .25s,box-shadow .25s;
+    }
+    .feature-main:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(18,28,38,.14);}
+    .feature-main .cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sky);}
+    .feature-main .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .feature-main:hover .cover img{transform:scale(1.04);}
+    .tag-pill{
+      position:absolute;left:12px;top:12px;
+      background:rgba(18,28,38,.82);
+      color:var(--gold-light);
+      font-size:.72rem;
+      padding:4px 11px;
+      border-radius:20px;
+      backdrop-filter:blur(4px);
+      letter-spacing:.4px;
+    }
+    .feature-main .body{padding:20px 22px 22px;}
+    .feature-main h3{font-size:1.22rem;color:var(--navy);margin-bottom:8px;line-height:1.4;}
+    .feature-main p{font-size:.88rem;color:var(--text-soft);margin-bottom:14px;}
+    .meta-row{display:flex;align-items:center;gap:14px;font-size:.78rem;color:var(--text-soft);flex-wrap:wrap;margin-bottom:14px;}
+    .author-mini{display:flex;align-items:center;gap:7px;}
+    .avatar{
+      width:30px;height:30px;border-radius:50%;
+      display:grid;place-items:center;
+      font-size:.78rem;font-weight:700;color:#fff;flex-shrink:0;
+      background:var(--blue);
+    }
+    .card-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .action-btn{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:.78rem;
+      padding:6px 13px;
+      border-radius:20px;
+      background:var(--mist);
+      color:var(--text-soft);
+      border:1px solid var(--line);
+      transition:.2s;
+    }
+    .action-btn:hover{border-color:var(--blue-soft);color:var(--navy);}
+    .action-btn.liked{background:#fff4e0;border-color:var(--gold);color:var(--navy);}
+    .action-btn.saved{background:#e8f0f8;border-color:var(--blue-soft);color:var(--blue);}
+    /* 视频列表 */
+    .video-list{display:flex;flex-direction:column;gap:16px;}
+    .video-item{
+      background:#fff;
+      border-radius:12px;
+      border:1px solid var(--line);
+      padding:16px 18px;
+      display:flex;
+      gap:16px;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .video-item:hover{border-color:var(--blue-soft);box-shadow:0 4px 18px rgba(42,74,106,.08);}
+    .video-item .vnum{
+      font-size:1.1rem;
+      font-weight:800;
+      color:var(--line);
+      min-width:26px;
+      line-height:1.3;
+      flex-shrink:0;
+    }
+    .video-item .vinfo{flex:1;min-width:0;}
+    .video-item h3{font-size:.98rem;color:var(--navy);margin-bottom:4px;line-height:1.4;}
+    .video-item p{font-size:.8rem;color:var(--text-soft);margin-bottom:8px;}
+    .vtag{
+      display:inline-block;
+      font-size:.68rem;
+      background:var(--sky);
+      color:var(--blue);
+      padding:2px 9px;
+      border-radius:12px;
+      margin-right:6px;
+      margin-bottom:3px;
+    }
+    .vmeta{display:flex;gap:13px;font-size:.72rem;color:var(--text-soft);flex-wrap:wrap;align-items:center;}
+    /* 专题 */
+    .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+    .topic-card{
+      background:#fff;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:flex;flex-direction:column;
+      transition:transform .22s,box-shadow .22s;
+    }
+    .topic-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(18,28,38,.12);}
+    .topic-card .tcover{aspect-ratio:16/9;overflow:hidden;}
+    .topic-card .tcover img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .topic-card:hover .tcover img{transform:scale(1.05);}
+    .topic-card .tbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+    .topic-status{
+      align-self:flex-start;
+      font-size:.68rem;
+      background:#eaf2f8;
+      color:var(--blue);
+      padding:3px 10px;
+      border-radius:12px;
+      font-weight:600;
+    }
+    .topic-card h3{font-size:1.04rem;color:var(--navy);line-height:1.4;}
+    .topic-card p{font-size:.82rem;color:var(--text-soft);}
+    .topic-items{list-style:none;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px;}
+    .topic-items li{font-size:.8rem;color:var(--text-soft);display:flex;gap:7px;align-items:flex-start;}
+    .topic-items li::before{content:"›";color:var(--gold);font-weight:700;}
+    /* 作者矩阵 */
+    .author-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+    .author-card{
+      background:#fff;
+      border-radius:var(--radius);
+      padding:24px 20px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      border:1px solid transparent;
+      transition:border-color .2s,transform .22s;
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+    }
+    .author-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+    .author-avatar{
+      width:62px;height:62px;border-radius:50%;
+      display:grid;place-items:center;
+      font-size:1.3rem;font-weight:800;color:#fff;
+      margin-bottom:4px;
+      box-shadow:0 6px 16px rgba(0,0,0,.12);
+    }
+    .author-card h3{font-size:.98rem;color:var(--navy);}
+    .author-field{font-size:.74rem;color:var(--blue-soft);background:#eaf2f8;padding:2px 11px;border-radius:12px;}
+    .author-bio{font-size:.78rem;color:var(--text-soft);line-height:1.6;margin-top:4px;}
+    .author-stats{display:flex;gap:14px;font-size:.74rem;color:var(--text-soft);margin-top:6px;}
+    .author-stats b{color:var(--navy);font-weight:700;}
+    .author-card button.more-info{
+      margin-top:8px;
+      font-size:.75rem;
+      color:var(--blue-soft);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:5px 16px;
+      transition:.2s;
+    }
+    .author-card button.more-info:hover{border-color:var(--blue-soft);background:var(--mist);}
+    /* 口碑 / 评论 */
+    .review-section{background:#fff;}
+    .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+    .review-card{
+      background:var(--mist);
+      border-radius:var(--radius);
+      padding:22px 24px;
+      border-left:4px solid var(--gold);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .review-card .stars{color:var(--gold);font-size:.82rem;letter-spacing:2px;}
+    .review-card blockquote{font-size:.9rem;color:var(--text);line-height:1.7;}
+    .review-user{display:flex;align-items:center;gap:10px;margin-top:4px;}
+    .review-user .ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff;}
+    .review-user span{font-size:.78rem;color:var(--text-soft);}
+    .review-user b{color:var(--navy);font-weight:600;}
+    /* 品牌故事 */
+    .story-band{
+      background:linear-gradient(135deg,var(--navy) 0%,#1f3850 100%);
+      color:#fff;
+      border-radius:22px;
+      padding:48px 46px;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,.82fr);
+      gap:40px;
+      align-items:center;
+      box-shadow:0 24px 50px rgba(18,28,38,.2);
+    }
+    .story-band .eyebrow{color:var(--gold-light);font-size:.74rem;letter-spacing:2.5px;font-weight:700;margin-bottom:12px;}
+    .story-band h2{font-size:1.65rem;line-height:1.35;margin-bottom:16px;color:#fff;}
+    .story-band p{font-size:.9rem;color:#c2d3e1;line-height:1.9;margin-bottom:12px;}
+    .story-band .story-img{border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 16px 36px rgba(0,0,0,.32);}
+    .story-band .story-img img{width:100%;height:100%;object-fit:cover;}
+    /* FAQ */
+    .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;}
+    details.faq-item{
+      background:#fff;
+      border-radius:12px;
+      padding:16px 20px;
+      border:1px solid var(--line);
+      transition:.2s;
+    }
+    details.faq-item[open]{border-color:var(--gold);box-shadow:0 4px 16px rgba(224,168,58,.1);}
+    details.faq-item summary{
+      font-size:.92rem;
+      font-weight:600;
+      color:var(--navy);
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+    }
+    details.faq-item summary::-webkit-details-marker{display:none;}
+    details.faq-item summary::after{
+      content:"+";
+      font-size:1.15rem;
+      color:var(--gold);
+      font-weight:400;
+      transition:transform .2s;
+      line-height:1;
+    }
+    details.faq-item[open] summary::after{content:"−";}
+    details.faq-item p{font-size:.83rem;color:var(--text-soft);margin-top:11px;line-height:1.75;}
+    /* 页脚 */
+    .site-footer{
+      background:var(--navy-deep);
+      color:#a8bac9;
+      padding:54px 0 0;
+      font-size:.84rem;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.6fr 1fr 1fr 1.2fr;
+      gap:36px;
+      padding-bottom:40px;
+    }
+    .footer-brand .logo{color:#fff;margin-bottom:14px;}
+    .footer-brand p{font-size:.82rem;line-height:1.85;max-width:320px;color:#93a8b8;}
+    .footer-brand .slogan{
+      margin-top:16px;
+      font-size:.76rem;
+      color:var(--gold-light);
+      letter-spacing:1px;
+    }
+    .footer-col h4{color:#fff;font-size:.88rem;margin-bottom:14px;letter-spacing:.5px;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+    .footer-col a{color:#93a8b8;transition:.2s;font-size:.82rem;}
+    .footer-col a:hover{color:var(--gold-light);}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.09);
+      padding:20px 0;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      font-size:.74rem;
+      color:#7b91a4;
+    }
+    .footer-bottom span b{color:#b7c8d5;font-weight:500;}
+    /* 回到顶部 */
+    .to-top{
+      position:fixed;
+      right:22px;bottom:26px;
+      width:44px;height:44px;
+      border-radius:50%;
+      background:var(--navy);
+      color:var(--gold-light);
+      font-size:1.1rem;
+      display:grid;place-items:center;
+      box-shadow:0 8px 22px rgba(18,28,38,.28);
+      opacity:0;visibility:hidden;
+      transform:translateY(12px);
+      transition:.3s;
+      z-index:90;
+    }
+    .to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+    .to-top:hover{background:var(--blue);}
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;bottom:34px;
+      transform:translateX(-50%) translateY(14px);
+      background:rgba(18,28,38,.94);
+      color:#fff;
+      font-size:.82rem;
+      padding:10px 22px;
+      border-radius:30px;
+      opacity:0;visibility:hidden;
+      transition:.28s;
+      z-index:200;
+      letter-spacing:.4px;
+      white-space:nowrap;
+      box-shadow:0 8px 26px rgba(0,0,0,.22);
+    }
+    .toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+    /* 锚点偏移 */
+    section[id]{scroll-margin-top:calc(var(--announce-h) + var(--header-h) + 12px);}
+    /* 弹窗 */
+    .modal-mask{
+      position:fixed;inset:0;
+      background:rgba(18,28,38,.56);
+      backdrop-filter:blur(3px);
+      z-index:300;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .modal-mask.show{display:flex;}
+    .modal{
+      background:#fff;
+      border-radius:18px;
+      max-width:460px;
+      width:100%;
+      padding:30px 30px 26px;
+      position:relative;
+      box-shadow:0 28px 60px rgba(0,0,0,.28);
+      animation:modalIn .25s ease;
+    }
+    @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+    .modal-close{
+      position:absolute;right:14px;top:12px;
+      font-size:1.25rem;color:var(--text-soft);
+      width:32px;height:32px;border-radius:50%;
+      display:grid;place-items:center;
+    }
+    .modal-close:hover{background:var(--mist);color:var(--navy);}
+    .modal h3{font-size:1.12rem;color:var(--navy);margin-bottom:8px;}
+    .modal p{font-size:.86rem;color:var(--text-soft);margin-bottom:14px;line-height:1.7;}
+    .modal .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+    .modal label{font-size:.78rem;font-weight:600;color:var(--navy);}
+    .modal input,.modal textarea{
+      border:1px solid var(--line);
+      border-radius:9px;
+      padding:10px 13px;
+      font-family:inherit;
+      font-size:.84rem;
+      outline:none;
+      background:var(--mist);
+      transition:.2s;
+    }
+    .modal input:focus,.modal textarea:focus{border-color:var(--blue-soft);background:#fff;box-shadow:0 0 0 3px rgba(61,101,137,.1);}
+    /* 响应式 */
+    @media (max-width:1024px){
+      .hero-grid{grid-template-columns:1fr;gap:34px;}
+      .hero h1{font-size:2.15rem;}
+      .feature-layout{grid-template-columns:1fr;}
+      .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .author-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .story-band{grid-template-columns:1fr;padding:36px 28px;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media (max-width:860px){
+      .nav{display:none;}
+      .menu-toggle{display:grid;place-items:center;margin-left:2px;}
+      .nav.open{
+        display:flex;
+        flex-direction:column;
+        position:absolute;
+        top:calc(var(--announce-h) + var(--header-h));
+        left:0;right:0;
+        background:#fff;
+        padding:12px 24px 18px;
+        border-bottom:1px solid var(--line);
+        box-shadow:0 16px 30px rgba(18,28,38,.1);
+        gap:2px;
+        z-index:120;
+      }
+      .nav.open a{padding:11px 8px;font-size:.94rem;}
+      .header-inner{position:relative;}
+    }
+    @media (max-width:720px){
+      .hero{padding:38px 0 44px;}
+      .hero h1{font-size:1.75rem;}
+      .hero-lead{font-size:.92rem;}
+      .hero-stats{gap:22px;}
+      .hero-stats .num{font-size:1.25rem;}
+      .section{padding:48px 0;}
+      .section-head h2{font-size:1.34rem;}
+      .topic-grid{grid-template-columns:1fr;}
+      .author-grid{grid-template-columns:1fr 1fr;}
+      .review-grid{grid-template-columns:1fr;}
+      .faq-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;gap:26px;}
+      .video-item{flex-direction:column;gap:8px;}
+      .video-item .vnum{display:none;}
+      .search-box{min-width:0;flex:1;max-width:190px;}
+      .announce .container{gap:8px;}
+      .header-inner{gap:10px;}
+    }
+    @media (max-width:440px){
+      .author-grid{grid-template-columns:1fr;}
+      .hero h1{font-size:1.55rem;}
+      .logo small{display:none;}
+      .logo{font-size:1rem;}
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+  <div class="sticky-wrap">
+    <div class="announce">
+      <div class="container">
+        <span class="badge">最新发布</span>
+        <div class="announce-track">
+          <span><b>11月30日</b>《第三区与第四区：生活半径图鉴》首映，全景记录两地社区日常</span>
+          <span><b>12月1日</b>「荷知视界·冬季创作者招募计划」开放报名，投稿通道已开启</span>
+          <span><b>11月28日</b>品牌官网推出4K高清片单，上线《市郊骑行笔记》完整版</span>
+          <span><b>11月25日</b>年度口碑专题《区域观察者》更新第三集，新增听众投票入口</span>
+          <span><b>11月30日</b>《第三区与第四区：生活半径图鉴》首映，全景记录两地社区日常</span>
+          <span><b>12月1日</b>「荷知视界·冬季创作者招募计划」开放报名，投稿通道已开启</span>
+          <span><b>11月28日</b>品牌官网推出4K高清片单，上线《市郊骑行笔记》完整版</span>
+          <span><b>11月25日</b>年度口碑专题《区域观察者》更新第三集，新增听众投票入口</span>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="logo" aria-label="荷知视界官方网站首页">
+          <span class="logo-mark">荷</span>
+          <span>荷知视界<small>HOLAND VISION</small></span>
+        </a>
+        <nav class="nav" id="mainNav">
+          <a href="#video">视频</a>
+          <a href="#topics">专题</a>
+          <a href="#creators">创作者</a>
+          <a href="#reviews">口碑</a>
+          <a href="#story">品牌故事</a>
+          <a href="#faq">帮助</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+        <form class="search-box" id="searchForm" role="search">
+          <input type="text" id="searchInput" placeholder="搜索视频、专题、创作者…" aria-label="站内搜索">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- 品牌首屏 -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-tag">● 官方网站 · 原创内容平台</span>
+            <h1>荷兰性比寒<em>三区和四区的区别</em>深度观察视频品牌</h1>
+            <p class="hero-lead">
+              作为深耕荷兰区域文化与社会观察的<strong>视频品牌官网</strong>，荷知视界以真实影像连接创作者与企业，
+              围绕第三区与第四区的生活差异、社区肌理与人文故事，持续输出<strong>高清、原创、专业</strong>的纪录内容。
+            </p>
+            <div class="hero-actions">
+              <a href="#video" class="btn btn-gold">▶ 观看精选内容</a>
+              <a href="#creators" class="btn btn-ghost">认识创作者</a>
+              <a href="#story" class="btn btn-ghost">品牌故事</a>
+            </div>
+            <div class="hero-stats">
+              <div><div class="num" data-count="860">860+</div><div class="lbl">原创高清视频</div></div>
+              <div><div class="num" data-count="42">42万</div><div class="lbl">社区注册用户</div></div>
+              <div><div class="num" data-count="18">18位</div><div class="lbl">签约创作者</div></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231c2a3a'/%3E%3Cstop offset='1' stop-color='%232f5578'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e0a83a' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23e0a83a' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='550' fill='url(%23g1)'/%3E%3Ccircle cx='620' cy='120' r='90' fill='%23e0a83a' opacity='.1'/%3E%3Ccircle cx='160' cy='430' r='130' fill='%233d6589' opacity='.18'/%3E%3Cpath d='M0 400 Q200 340 400 400 T800 380 L800 550 L0 550Z' fill='%23121c26' opacity='.55'/%3E%3Crect x='80' y='270' width='120' height='180' rx='6' fill='%233d6589' opacity='.75'/%3E%3Crect x='220' y='230' width='90' height='220' rx='6' fill='%232a4a6a' opacity='.85'/%3E%3Crect x='330' y='300' width='140' height='150' rx='6' fill='%233d6589' opacity='.6'/%3E%3Crect x='500' y='250' width='100' height='200' rx='6' fill='%232a4a6a' opacity='.9'/%3E%3Crect x='620' y='290' width='120' height='160' rx='6' fill='%233d6589' opacity='.7'/%3E%3Crect x='80' y='270' width='660' height='6' fill='url(%23g2)' opacity='.6'/%3E%3Cpath d='M60 150 Q240 80 420 140 T760 110' stroke='%23e0a83a' stroke-width='2.5' fill='none' opacity='.45'/%3E%3C/svg%3E" alt="荷知视界品牌首屏主视觉：第三区与第四区城市天际线观察纪录片画面">
+            <div class="hero-float">
+              <div class="meta">
+                <strong>《第三区与第四区：生活半径图鉴》</strong>
+                <span>4K 高清 · 区域观察系列 · 12月首映</span>
+              </div>
+              <button class="play-btn" aria-label="播放《第三区与第四区：生活半径图鉴》预告">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视频主区 -->
+    <section class="section" id="video">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Featured Videos</div>
+            <h2>第三区与第四区区别 · 精品视频内容</h2>
+            <p>以影像记录区域差异、社区温度与日常细节，持续更新高清原创视频。</p>
+          </div>
+          <a href="#video" class="link-more">查看全部视频 ›</a>
+        </div>
+        <div class="feature-layout">
+          <article class="feature-main">
+            <div class="cover">
+              <span class="tag-pill">本周焦点</span>
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Cdefs%3E%3ClinearGradient id='f1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f5578'/%3E%3Cstop offset='1' stop-color='%231c2a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23f1)'/%3E%3Ccircle cx='520' cy='80' r='70' fill='%23e0a83a' opacity='.13'/%3E%3Cpath d='M0 280 L640 240 L640 360 L0 360Z' fill='%23121c26' opacity='.6'/%3E%3Crect x='60' y='130' width='70' height='140' fill='%23e0a83a' opacity='.5'/%3E%3Crect x='150' y='100' width='50' height='170' fill='%23dce8f2' opacity='.25'/%3E%3Crect x='220' y='150' width='90' height='120' fill='%233d6589' opacity='.7'/%3E%3Crect x='330' y='90' width='60' height='180' fill='%232a4a6a' opacity='.85'/%3E%3Crect x='410' y='160' width='80' height='110' fill='%23dce8f2' opacity='.2'/%3E%3Crect x='510' y='120' width='70' height='150' fill='%233d6589' opacity='.65'/%3E%3Ccircle cx='320' cy='180' r='34' fill='%23e0a83a' opacity='.85'/%3E%3Cpath d='M310 164 L310 196 L338 180Z' fill='%231c2a3a'/%3E%3C/svg%3E" alt="《第三区与第四区：生活半径图鉴》纪录片封面，城市街区与生活场景对比">
+            </div>
+            <div class="body">
+              <h3>第三区与第四区：生活半径图鉴</h3>
+              <p>从早市到夜班公交，从租房成本到社区活动空间，用一周时间记录两个区域普通人的真实生活节奏，用具体细节回应大家最关心的区别。</p>
+              <div class="meta-row">
+                <span class="author-mini"><span class="avatar" style="background:#2a4a6a">周</span>周屿·区域观察</span>
+                <span>播放 12.8万</span>
+                <span>点赞 6,402</span>
+                <span>收藏 3,115</span>
+              </div>
+              <div class="card-actions">
+                <button class="action-btn like-btn" data-count="6402">♥ 点赞</button>
+                <button class="action-btn save-btn">☆ 收藏</button>
+                <button class="action-btn copy-btn" data-title="第三区与第四区：生活半径图鉴">⧉ 复制链接</button>
+              </div>
+            </div>
+          </article>
+          <div class="video-list">
+            <article class="video-item">
+              <div class="vnum">01</div>
+              <div class="vinfo">
+                <h3>住房与通勤：第三区与第四区的生活成本拆解</h3>
+                <p>实测两地租金梯度、公共交通耗时，并对比超市物价与周末休闲支出。</p>
+                <div><span class="vtag">深度测评</span><span class="vtag">城市探索</span></div>
+                <div class="vmeta"><span>作者 林野</span><span>播放 9.6万</span><span>点赞 3,220</span><span>收藏 1,890</span></div>
+              </div>
+            </article>
+            <article class="video-item">
+              <div class="vnum">02</div>
+              <div class="vinfo">
+                <h3>街区厨房：两个区域的社区食堂与饮食日常</h3>
+                <p>探访第三区传统市场与第四区新型社区厨房，从食物看生活密度。</p>
+                <div><span class="vtag">生活方式</span><span class="vtag">在地文化</span></div>
+                <div class="vmeta"><span>作者 沈知味</span><span>播放 7.4万</span><span>点赞 2,580</span><span>收藏 1,402</span></div>
+              </div>
+            </article>
+            <article class="video-item">
+              <div class="vnum">03</div>
+              <div class="vinfo">
+                <h3>第三区与第四区街景慢直播：一条河的两种流速</h3>
+                <p>沿运河两岸行走，比较两区公共空间的使用方式与社区活动频次。</p>
+                <div><span class="vtag">城市探索</span><span class="vtag">治愈影像</span></div>
+                <div class="vmeta"><span>作者 陆一川</span><span>播放 6.1万</span><span>点赞 2,140</span><span>收藏 986</span></div>
+              </div>
+            </article>
+            <article class="video-item">
+              <div class="vnum">04</div>
+              <div class="vinfo">
+                <h3>访谈：在第三区生活五年后，我为什么搬去第四区</h3>
+                <p>邀请两位长期居民对谈，聊通勤、邻里关系、孩子教育与日常便利度。</p>
+                <div><span class="vtag">人物访谈</span><span class="vtag">经验分享</span></div>
+                <div class="vmeta"><span>作者 顾南乔</span><span>播放 5.8万</span><span>点赞 1,940</span><span>收藏 1,120</span></div>
+              </div>
+            </article>
+            <article class="video-item">
+              <div class="vnum">05</div>
+              <div class="vinfo">
+                <h3>周末骑行笔记：从第三区出发的45公里环线</h3>
+                <p>用骑行轨迹串联两区的公园、河岸与社区广场，附路线与装备建议。</p>
+                <div><span class="vtag">户外活动</span><span class="vtag">实用技巧</span></div>
+                <div class="vmeta"><span>作者 江屿</span><span>播放 4.9万</span><span>点赞 1,730</span><span>收藏 1,506</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专题 / 企划 -->
+    <section class="section" id="topics" style="background:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Special Projects</div>
+            <h2>区域观察系列专题 · 持续更新</h2>
+            <p>围绕第三区与第四区的区别，我们以专题方式长期跟踪记录，形成可对照的内容档案。</p>
+          </div>
+          <a href="#topics" class="link-more">专题目录 ›</a>
+        </div>
+        <div class="topic-grid">
+          <article class="topic-card">
+            <div class="tcover">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%232a4a6a'/%3E%3Ccircle cx='380' cy='60' r='48' fill='%23e0a83a' opacity='.2'/%3E%3Cpath d='M0 210 Q120 170 240 210 T480 200 L480 270 L0 270Z' fill='%23121c26' opacity='.55'/%3E%3Crect x='50' y='110' width='55' height='100' fill='%233d6589'/%3E%3Crect x='120' y='80' width='46' height='130' fill='%23dce8f2' opacity='.22'/%3E%3Crect x='180' y='130' width='70' height='80' fill='%23e0a83a' opacity='.45'/%3E%3Crect x='270' y='100' width='50' height='110' fill='%233d6589' opacity='.8'/%3E%3Crect x='340' y='145' width='90' height='65' fill='%23dce8f2' opacity='.18'/%3E%3Crect x='50' y='210' width='380' height='3' fill='%23e0a83a' opacity='.5'/%3E%3C/svg%3E" alt="第三区与第四区区别专题封面：区域街区对比插画">
+            </div>
+            <div class="tbody">
+              <span class="topic-status">已更新 4 集</span>
+              <h3>第三区与第四区：生活半径对照计划</h3>
+              <p>以一个月为周期，从居住、教育、交通、休闲四个维度做真实数据与画面记录。</p>
+              <ul class="topic-items">
+                <li>租房成本与通勤时间对照表</li>
+                <li>社区公共空间使用观察</li>
+                <li>周末生活半径实地跟拍</li>
+              </ul>
+            </div>
+          </article>
+          <article class="topic-card">
+            <div class="tcover">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%231c2a3a'/%3E%3Cpath d='M40 200 Q140 120 240 180 T440 160' stroke='%23e0a83a' stroke-width='3' fill='none' opacity='.6'/%3E%3Ccircle cx='120' cy='100' r='28' fill='%233d6589'/%3E%3Ccircle cx='280' cy='70' r='20' fill='%23e0a83a' opacity='.5'/%3E%3Ccircle cx='390' cy='120' r='34' fill='%232a4a6a'/%3E%3Crect x='60' y='210' width='360' height='2' fill='%23dce8f2' opacity='.25'/%3E%3Cpath d='M60 240 L150 220 L240 235 L330 215 L420 230' stroke='%23e0a83a' stroke-width='2' fill='none' opacity='.4'/%3E%3C/svg%3E" alt="在地文化专题封面：区域生活记忆与社区人文插画">
+            </div>
+            <div class="tbody">
+              <span class="topic-status">每周更新</span>
+              <h3>在地文化访谈：两区居民的日常记忆</h3>
+              <p>走进第三区老街与第四区新社区，听居民讲述生活变化与邻里故事。</p>
+              <ul class="topic-items">
+                <li>在第三区开书店的第七年</li>
+                <li>第四区新居民的社区融入记</li>
+                <li>菜市场里的两区物价观察</li>
+              </ul>
+            </div>
+          </article>
+          <article class="topic-card">
+            <div class="tcover">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%233d6589'/%3E%3Crect x='0' y='0' width='480' height='270' fill='%23121c26' opacity='.35'/%3E%3Cpath d='M30 220 L140 140 L250 200 L360 110 L450 180' stroke='%23f5d48a' stroke-width='3' fill='none'/%3E%3Ccircle cx='140' cy='140' r='9' fill='%23f5d48a'/%3E%3Ccircle cx='250' cy='200' r='9' fill='%23f5d48a'/%3E%3Ccircle cx='360' cy='110' r='9' fill='%23f5d48a'/%3E%3Crect x='40' y='40' width='130' height='36' rx='18' fill='%23e0a83a' opacity='.25'/%3E%3C/svg%3E" alt="实用攻略专题封面：区域出行与生活路线手绘图">
+            </div>
+            <div class="tbody">
+              <span class="topic-status">精选 6 篇</span>
+              <h3>生活攻略：初到两区必看的实用指南</h3>
+              <p>为刚搬来的新居民准备，涵盖交通卡、租房避坑、周末去处与社区服务。</p>
+              <ul class="topic-items">
+                <li>公共交通月卡与骑行路线建议</li>
+                <li>租房签约前的三个关键细节</li>
+                <li>社区活动中心与市集时间表</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌故事 / 深度解析（关键词解析 800字以上） -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="story-band">
+          <div>
+            <div class="eyebrow">Brand Story & Insight</div>
+            <h2>荷知视界：以真实影像记录区域差异与生活选择</h2>
+            <p>荷知视界官方网站是企业级视频内容平台，我们坚持原创、正版、高清的内容标准，围绕“荷兰性比寒三区和四区的区别”这一长期观察主题，建立了从选题、拍摄到社区讨论的完整内容生态。作为垂直领域的内容品牌，我们不做简单标签化对比，而是用可感知的日常细节，呈现两区在空间、节奏与人文上的真实差异。</p>
+            <p>我们相信，真正值得信赖的内容来自持续运营与匠心打磨。平台签约创作者深入社区、市集、通勤线与公共空间，用访谈、纪录与数据摘要相结合的方式，输出兼具专业度与温度的作品。用户至上是我们的原则，所有视频均提供高清播放与内容索引，方便社区的每一位观众按需检索、收藏与讨论。</p>
+          </div>
+          <div class="story-img">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'%3E%3Crect width='480' height='360' fill='%231c2a3a'/%3E%3Ccircle cx='370' cy='90' r='80' fill='%23e0a83a' opacity='.1'/%3E%3Cpath d='M0 280 Q120 230 240 270 T480 250 L480 360 L0 360Z' fill='%23121c26' opacity='.6'/%3E%3Crect x='60' y='170' width='70' height='110' fill='%233d6589' opacity='.8'/%3E%3Crect x='150' y='140' width='55' height='140' fill='%23e0a83a' opacity='.4'/%3E%3Crect x='225' y='190' width='85' height='90' fill='%232a4a6a'/%3E%3Crect x='330' y='150' width='65' height='130' fill='%23dce8f2' opacity='.15'/%3E%3Cpath d='M60 200 L400 160' stroke='%23e0a83a' stroke-width='2' opacity='.35'/%3E%3C/svg%3E" alt="荷知视界品牌故事配图：区域街景与创作团队工作画面意境">
+          </div>
+        </div>
+        <div style="margin-top:38px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;">
+          <div>
+            <h3 style="font-size:1.05rem;color:var(--navy);margin-bottom:8px;">区域差异：从空间到日常节奏</h3>
+            <p style="font-size:.86rem;color:var(--text-soft);line-height:1.8;">第三区与第四区的差别，首先体现在城市肌理上。第三区保留了大量传统街区与沿街小店，街道尺度更紧凑，步行友好度高，日常烟火气浓；第四区则以新建社区与规划型公共空间为主，楼间距更宽，配套设施更新，适合偏好安静与秩序感的家庭。我们在视频中反复使用同一时间、同一类场景进行对照拍摄，让观众直接从画面对话中理解差异，而非依赖单一描述。</p>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem;color:var(--navy);margin-bottom:8px;">生活成本：租金、通勤与消费结构</h3>
+            <p style="font-size:.86rem;color:var(--text-soft);line-height:1.8;">在生活成本层面，两个区域各有侧重。第三区的租金梯度更分散，老旧房源与改造公寓并存，通勤线路密集但高峰期拥挤；第四区整体租金略高，但住房品质较新，社区配套集中。我们的测评视频记录了超市物价、外卖均价、月度交通支出等具体数据，并通过本地居民采访进行交叉验证。平台坚持真实、透明的原则，帮助用户根据自身需求做出更清晰的判断，而不是简单给出“哪个更好”的结论。</p>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem;color:var(--navy);margin-bottom:8px;">社区氛围：邻里关系与公共生活</h3>
+            <p style="font-size:.86rem;color:var(--text-soft);line-height:1.8;">社区氛围是两块区域最容易被忽视却最关键的差异。第三区的邻里网络建立在长期居住与街边商业之上，熟人社会特征明显；第四区则更多依赖社区活动、兴趣社群与线上组织来建立连接。荷知视界通过驻地观察与深度访谈，记录公共空间使用频率、社区活动参与度与居民满意度。我们相信，好的内容生态应当包容多元生活方式，让每一种选择都被看见、被尊重。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 创作者矩阵 -->
+    <section class="section" id="creators" style="background:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Creators</div>
+            <h2>签约创作者 · 专业内容生产者</h2>
+            <p>来自记录、访谈、城市探索与生活方式领域的创作者，持续为社区带来精品内容。</p>
+          </div>
+          <a href="#creators" class="link-more">创作者名录 ›</a>
+        </div>
+        <div class="author-grid">
+          <article class="author-card">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#2a4a6a,#1c2a3a)">周</div>
+            <h3>周屿</h3>
+            <span class="author-field">区域观察 · 纪录片导演</span>
+            <p class="author-bio">长期记录第三区与第四区的城市变化，擅长用长镜头与居民访谈构建区域档案，作品节奏沉稳，细节扎实，是平台区域观察系列的主创作者。</p>
+            <div class="author-stats"><span>作品 <b>46</b></span><span>粉丝 <b>8.2万</b></span></div>
+            <button class="more-info" data-author="周屿">查看简介</button>
+          </article>
+          <article class="author-card">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#e0a83a,#b47f1f)">林</div>
+            <h3>林野</h3>
+            <span class="author-field">深度测评 · 数据呈现</span>
+            <p class="author-bio">专注于居住与通勤成本的可视化测评，擅长把复杂数据转成直观画面，习惯实地走访并用具体清单说话，为观众提供理性参考。</p>
+            <div class="author-stats"><span>作品 <b>38</b></span><span>粉丝 <b>6.7万</b></span></div>
+            <button class="more-info" data-author="林野">查看简介</button>
+          </article>
+          <article class="author-card">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#3d6589,#2a4a6a)">沈</div>
+            <h3>沈知味</h3>
+            <span class="author-field">生活方式 · 美食探访</span>
+            <p class="author-bio">用食物理解社区，走访市集、食堂与小餐馆，记录两区饮食日常与物价差异，画面温暖，叙述平实，擅长在细节中呈现生活质感。</p>
+            <div class="author-stats"><span>作品 <b>52</b></span><span>粉丝 <b>9.1万</b></span></div>
+            <button class="more-info" data-author="沈知味">查看简介</button>
+          </article>
+          <article class="author-card">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#1f3850,#3d6589)">江</div>
+            <h3>江屿</h3>
+            <span class="author-field">户外活动 · 骑行攻略</span>
+            <p class="author-bio">城市骑行与户外路线创作者，长期整理两区之间的骑行环线与装备建议，内容实用，路线清晰，是许多新居民了解周边环境的入口。</p>
+            <div class="author-stats"><span>作品 <b>29</b></span><span>粉丝 <b>5.3万</b></span></div>
+            <button class="more-info" data-author="江屿">查看简介</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 口碑 / 评论 -->
+    <section class="section review-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Community Voice</div>
+            <h2>社区口碑 · 来自观众与创作者的反馈</h2>
+            <p>真实评价与讨论，是我们持续优化内容与社区体验的重要力量。</p>
+          </div>
+          <a href="#reviews" class="link-more">参与讨论 ›</a>
+        </div>
+        <div class="review-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>“第三区和第四区的对比视频我几乎每期都看，信息很具体，不是泛泛而谈。尤其是通勤和租金那两集，数字摆出来之后清楚多了，帮我做了搬家决定。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#2a4a6a">陈</span><span><b>陈女士</b> · 社区用户</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <blockquote>“画面质感很高清，访谈没有过度煽情，节奏舒服。唯一希望更新再快一点，区域观察系列真的越看越上瘾。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#e0a83a">马</span><span><b>马先生</b> · 长期观众</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>“作为在第四区生活的新居民，视频里提到的社区活动中心和市集时间非常实用。平台整体审美在线，收藏夹里已经存了十几期。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#3d6589">吴</span><span><b>吴小姐</b> · 新居民</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <blockquote>“创作者访谈部分做得挺真诚的，能看到拍摄背后的思考。希望以后能多一些两区普通人的故事，而不只是数据和攻略。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#1f3850">黄</span><span><b>黄同学</b> · 在校学生</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>“骑行笔记那一期路线很详细，我照着骑了一遍，沿途的休息点标注特别实用。内容生态很完整，看得出来是用心在做。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#b47f1f">刘</span><span><b>刘先生</b> · 骑行爱好者</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <blockquote>“整体体验很好，搜索和收藏功能也顺手。建议以后增加按区域筛选的功能，找第三区相关内容会更方便。”</blockquote>
+            <div class="review-user"><span class="ava" style="background:#2f5578">赵</span><span><b>赵女士</b> · 企业用户</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ 与联系 -->
+    <section class="section" id="faq" style="background:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Help & Contact</div>
+            <h2>常见问题 · 投稿与联系</h2>
+            <p>关于内容、投稿与合作的常见疑问，可在此找到答案。</p>
+          </div>
+          <button class="link-more" id="submitBtn" style="border:none;background:none;">投稿入口 ›</button>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>第三区与第四区的区别视频会持续更新吗？</summary>
+            <p>会。区域观察系列是官网持续运营的重点企划，目前保持每月更新两集，包含数据对照、居民访谈与实地跟拍。您可以关注首页视频区或收藏相关专题，获取最新内容。</p>
+          </details>
+          <details class="faq-item">
+            <summary>平台内容是否为原创与正版？</summary>
+            <p>荷知视界所有视频均为平台签约创作者原创或获得正式授权，正版高清内容仅在官方网站与官方账号发布。我们尊重版权，也欢迎用户反馈侵权线索。</p>
+          </details>
+          <details class="faq-item">
+            <summary>如何投稿或成为签约创作者？</summary>
+            <p>可通过页面中的投稿入口提交作品简介、样片与联系方式。内容团队会在七个工作日内回复，评估维度包括主题相关性、画面质量与叙事完整度。</p>
+          </details>
+          <details class="faq-item">
+            <summary>视频可以下载吗？</summary>
+            <p>部分精选内容提供高清下载，具体以视频详情页说明为准。下载内容仅限个人学习与交流使用，不得二次商业分发。</p>
+          </details>
+          <details class="faq-item">
+            <summary>怎样参与社区讨论与投票？</summary>
+            <p>注册社区账号后，可在视频页与专题页参与评论、点赞与专题投票。我们鼓励理性、友好的讨论氛围，共同维护值得信赖的内容社区。</p>
+          </details>
+          <details class="faq-item">
+            <summary>商务合作如何联系？</summary>
+            <p>品牌合作、内容共创与活动报名可发送邮件至合作邮箱（见页脚），或通过投稿入口提交合作说明。企业合作项目由专人对接，提供定制化内容方案。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-mark">荷</span>
+            <span style="color:#fff;">荷知视界<small style="color:#7b91a4;">HOLAND VISION</small></span>
+          </div>
+          <p>荷知视界官方网站 · 专注荷兰区域文化观察的视频品牌平台。以原创高清内容连接创作者与企业，持续运营值得信赖的社区内容生态。</p>
+          <div class="slogan">真实记录 · 温暖陪伴 · 持续成长</div>
+        </div>
+        <div class="footer-col">
+          <h4>内容</h4>
+          <ul>
+            <li><a href="#video">精品视频</a></li>
+            <li><a href="#topics">区域专题</a></li>
+            <li><a href="#creators">创作者名录</a></li>
+            <li><a href="#reviews">社区口碑</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="#story">品牌故事</a></li>
+            <li><a href="#story">企业动态</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><a href="#faq">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>参与</h4>
+          <ul>
+            <li><a href="#faq">投稿入口</a></li>
+            <li><a href="#faq">创作者招募</a></li>
+            <li><a href="#faq">商务合作</a></li>
+            <li><a href="#faq">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 荷知视界 版权所有 · 持续运营中</span>
+        <span>官方网站 · 正版高清 · 用户至上</span>
+        <span>备案号：荷ICP备2026001688号</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- 作者简介弹窗 -->
+  <div class="modal-mask" id="authorModal">
+    <div class="modal">
+      <button class="modal-close" data-close="authorModal" aria-label="关闭">×</button>
+      <h3 id="authorModalName">创作者简介</h3>
+      <p id="authorModalBio"></p>
+      <div style="font-size:.82rem;color:var(--blue-soft);" id="authorModalMeta"></div>
+    </div>
+  </div>
+
+  <!-- 投稿弹窗 -->
+  <div class="modal-mask" id="submitModal">
+    <div class="modal">
+      <button class="modal-close" data-close="submitModal" aria-label="关闭">×</button>
+      <h3>投稿 / 合作说明</h3>
+      <p>请填写简要信息，内容团队将在七个工作日内与您联系。</p>
+      <form id="submitForm">
+        <div class="field">
+          <label for="subName">称呼</label>
+          <input type="text" id="subName" placeholder="您的称呼" required>
+        </div>
+        <div class="field">
+          <label for="subContact">联系方式</label>
+          <input type="text" id="subContact" placeholder="邮箱或社交账号" required>
+        </div>
+        <div class="field">
+          <label for="subNote">作品或合作说明</label>
+          <textarea id="subNote" rows="3" placeholder="简要描述作品主题或合作方向" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">提交</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      /* 移动端导航 */
+      var menuToggle = document.getElementById('menuToggle');
+      var mainNav = document.getElementById('mainNav');
+      menuToggle.addEventListener('click', function(){
+        var open = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.textContent = open ? '✕' : '☰';
+      });
+      mainNav.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          mainNav.classList.remove('open');
+          menuToggle.textContent = '☰';
+          menuToggle.setAttribute('aria-expanded','false');
+        });
+      });
+
+      /* Toast */
+      var toastEl = document.getElementById('toast');
+      var toastTimer;
+      function showToast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* 搜索反馈 */
+      var searchForm = document.getElementById('searchForm');
+      var searchInput = document.getElementById('searchInput');
+      if(searchForm){
+        var feedback = document.createElement('div');
+        feedback.className = 'search-feedback';
+        feedback.id = 'searchFeedback';
+        searchForm.parentNode.appendChild(feedback);
+        searchForm.addEventListener('submit', function(e){
+          e.preventDefault();
+          var q = searchInput.value.trim();
+          if(!q){
+            feedback.textContent = '请输入关键词，例如：第三区、第四区、通勤、社区';
+            feedback.classList.add('show');
+            return;
+          }
+          feedback.textContent = '已为您筛选「' + q + '」相关内容，可在视频与专题区查看。';
+          feedback.classList.add('show');
+          showToast('正在检索：' + q);
+        });
+      }
+
+      /* 点赞 */
+      document.querySelectorAll('.like-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var liked = btn.classList.toggle('liked');
+          var count = parseInt(btn.getAttribute('data-count'),10) || 0;
+          count += liked ? 1 : -1;
+          btn.setAttribute('data-count', count);
+          btn.textContent = '♥ 点赞 ' + count;
+          showToast(liked ? '已点赞' : '已取消点赞');
+        });
+      });
+
+      /* 收藏 */
+      document.querySelectorAll('.save-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var saved = btn.classList.toggle('saved');
+          var heart = saved ? '★' : '☆';
+          btn.textContent = heart + ' 收藏';
+          showToast(saved ? '已加入收藏' : '已取消收藏');
+        });
+      });
+
+      /* 复制链接 */
+      document.querySelectorAll('.copy-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var title = btn.getAttribute('data-title') || '荷知视界内容';
+          var link = window.location.href.split('#')[0] + '#video';
+          var text = title + ' - ' + link;
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(function(){
+              showToast('链接已复制');
+            }).catch(function(){
+              showToast('复制失败，请手动复制');
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('链接已复制'); }
+            catch(err){ showToast('复制失败，请手动复制'); }
+            document.body.removeChild(ta);
+          }
+        });
+      });
+
+      /* 作者弹窗 */
+      var authorBios = {
+        '周屿': '区域观察纪录片导演，长期驻点第三区与第四区，以长镜头记录城市肌理与居民生活。从业八年，作品曾入围多个纪录片展映，擅长通过真实场景构建区域档案。',
+        '林野': '深度测评创作者，专注居住成本、通勤效率与消费数据可视化。习惯用清单与对照表呈现信息，让观众在复杂选择中获得清晰参考。',
+        '沈知味': '生活方式与美食探访作者，用食物理解社区关系。走访市集、食堂与小餐馆，记录两区饮食日常与价格变化，画面温暖、叙述平实。',
+        '江屿': '户外活动与骑行路线创作者，长期整理两区间的骑行环线与装备建议。内容实用、路线清晰，是许多新居民了解周边环境的入口。'
+      };
+      var authorModal = document.getElementById('authorModal');
+      var authorModalName = document.getElementById('authorModalName');
+      var authorModalBio = document.getElementById('authorModalBio');
+      var authorModalMeta = document.getElementById('authorModalMeta');
+      document.querySelectorAll('.more-info').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var name = btn.getAttribute('data-author');
+          authorModalName.textContent = name + ' · 创作者简介';
+          authorModalBio.textContent = authorBios[name] || '该创作者暂无更多简介。';
+          authorModalMeta.textContent = '荷知视界签约创作者 · 持续输出原创高清内容';
+          authorModal.classList.add('show');
+        });
+      });
+
+      /* 投稿弹窗 */
+      var submitModal = document.getElementById('submitModal');
+      document.getElementById('submitBtn').addEventListener('click', function(){
+        submitModal.classList.add('show');
+      });
+      document.getElementById('submitForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        submitModal.classList.remove('show');
+        showToast('投稿信息已提交，感谢您的支持');
+        this.reset();
+      });
+
+      /* 弹窗关闭 */
+      document.querySelectorAll('.modal-mask').forEach(function(mask){
+        mask.addEventListener('click', function(e){
+          if(e.target === mask) mask.classList.remove('show');
+        });
+      });
+      document.querySelectorAll('[data-close]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.getElementById(btn.getAttribute('data-close')).classList.remove('show');
+        });
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){
+          document.querySelectorAll('.modal-mask.show').forEach(function(m){ m.classList.remove('show'); });
+        }
+      });
+
+      /* 播放按钮提示 */
+      document.querySelectorAll('.play-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          showToast('正在加载高清预告片…');
+        });
+      });
+
+      /* 回到顶部 */
+      var toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', function(){
+        if(window.scrollY > 480){ toTop.classList.add('show'); }
+        else { toTop.classList.remove('show'); }
+      }, {passive:true});
+      toTop.addEventListener('click', function(){
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    })();
+  </script>
+</body>
+  </html>
